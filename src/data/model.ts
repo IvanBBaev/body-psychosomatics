@@ -3,7 +3,7 @@
 // locale files keyed by these stable ids. This file only describes structure
 // and geometry, so it never changes when we add a language.
 
-export type ViewName = "front" | "back" | "side";
+export type ViewName = "front" | "back" | "side" | "face" | "faceProfile";
 export type Gender = "male" | "female";
 
 export interface RegionDef {
@@ -26,8 +26,8 @@ export interface PartDef {
 
 /** Regions in display order. `skin` is whole-body, reached via a button. */
 export const REGIONS: RegionDef[] = [
-  { id: "head", views: ["front", "back", "side"] },
-  { id: "neck", views: ["front", "side"] },
+  { id: "head", views: ["front", "back", "side", "face", "faceProfile"] },
+  { id: "neck", views: ["front", "side", "face", "faceProfile"] },
   { id: "shoulders", views: ["front", "back", "side"] },
   { id: "chest", views: ["front", "side"] },
   { id: "arms", views: ["front", "back", "side"] },

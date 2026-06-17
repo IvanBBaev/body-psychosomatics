@@ -67,6 +67,8 @@ export function createApp(root: HTMLElement): void {
           <button class="view-btn" data-view="front" role="tab"></button>
           <button class="view-btn" data-view="side" role="tab"></button>
           <button class="view-btn" data-view="back" role="tab"></button>
+          <button class="view-btn" data-view="face" role="tab"></button>
+          <button class="view-btn" data-view="faceProfile" role="tab"></button>
         </div>
         <div class="gender-toggle" role="group" aria-label="figure">
           <button class="gender-btn" type="button" data-gender="female" aria-label="Female figure">♀</button>
@@ -102,6 +104,8 @@ export function createApp(root: HTMLElement): void {
     $<HTMLElement>('[data-view="front"]').textContent = ui.viewFront;
     $<HTMLElement>('[data-view="side"]').textContent = ui.viewSide;
     $<HTMLElement>('[data-view="back"]').textContent = ui.viewBack;
+    $<HTMLElement>('[data-view="face"]').textContent = ui.viewFace;
+    $<HTMLElement>('[data-view="faceProfile"]').textContent = ui.viewProfile;
     document.documentElement.lang = state.lang;
     document.title = ui.title;
   }

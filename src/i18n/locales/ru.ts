@@ -14,6 +14,8 @@ export const ru: Locale = {
     viewFront: "Спереди",
     viewBack: "Сзади",
     viewSide: "Профиль",
+    viewFace: "Лицо",
+    viewProfile: "Лицо (профиль)",
     selectPrompt: "Выбери часть тела на схеме или найди по названию.",
     searchPlaceholder: "Поиск части тела…",
     noResults: "Нет совпадений",

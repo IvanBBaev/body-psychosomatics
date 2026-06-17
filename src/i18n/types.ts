@@ -17,6 +17,8 @@ export interface UIStrings {
   viewFront: string;
   viewBack: string;
   viewSide: string;
+  viewFace: string;
+  viewProfile: string;
   selectPrompt: string;
   searchPlaceholder: string;
   noResults: string;

@@ -14,6 +14,8 @@ export const it: Locale = {
     viewFront: "Davanti",
     viewBack: "Dietro",
     viewSide: "Profilo",
+    viewFace: "Viso",
+    viewProfile: "Viso (profilo)",
     selectPrompt: "Scegli una parte del corpo dallo schema o cerca per nome.",
     searchPlaceholder: "Cerca una parte del corpo…",
     noResults: "Nessuna corrispondenza",

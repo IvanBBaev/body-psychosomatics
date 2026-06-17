@@ -14,6 +14,8 @@ export const en: Locale = {
     viewFront: "Front",
     viewBack: "Back",
     viewSide: "Side",
+    viewFace: "Face",
+    viewProfile: "Face (profile)",
     selectPrompt: "Pick a body part from the diagram or search by name.",
     searchPlaceholder: "Search for a body part…",
     noResults: "No matches",

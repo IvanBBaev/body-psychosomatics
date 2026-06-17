@@ -14,6 +14,8 @@ export const bg: Locale = {
     viewFront: "Отпред",
     viewBack: "Отзад",
     viewSide: "Профил",
+    viewFace: "Лице",
+    viewProfile: "Лице (профил)",
     selectPrompt: "Избери част от тялото от схемата или потърси по име.",
     searchPlaceholder: "Търси част от тялото…",
     noResults: "Няма съвпадения",
