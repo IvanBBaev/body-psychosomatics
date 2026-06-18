@@ -332,6 +332,16 @@ body {
   }
 }
 
+/* zoomed face views pack ~30 points onto one head → smaller dots read cleaner */
+.figure-face .marker {
+  width: 13px;
+  height: 13px;
+}
+.figure-face .dot {
+  width: 9px;
+  height: 9px;
+}
+
 /* ── marker tooltip (short info on hover) ────────────────────────────────── */
 .tip {
   position: absolute;
