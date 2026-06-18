@@ -226,12 +226,28 @@ body {
    positioned in %, always lines up with the body regardless of aspect ratio.
    The side profile is much narrower than front/back, so capping by height
    keeps every view the same physical size and fully visible. */
-.figure {
+/* viewport that clips the zoomed/panned figure */
+.figure-stage {
   position: relative;
   display: inline-block;
   vertical-align: top;
   max-width: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  touch-action: none;
+  cursor: grab;
+}
+
+.figure-stage.zoomed:active {
+  cursor: grabbing;
+}
+
+.figure {
+  position: relative;
+  display: inline-block;
   line-height: 0;
+  transform-origin: 0 0;
+  transition: transform 0.1s ease-out;
 }
 
 .figure-img {
@@ -242,7 +258,6 @@ body {
   max-height: min(78vh, 740px);
   user-select: none;
   -webkit-user-drag: none;
-  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.12));
 }
 
 .markers {
@@ -251,10 +266,45 @@ body {
   pointer-events: none;
 }
 
+/* zoom controls */
+.zoom-controls {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  z-index: 5;
+}
+
+.zoom-btn {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  background: rgba(13, 18, 23, 0.82);
+  color: var(--text);
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: all 0.15s ease;
+}
+
+.zoom-btn:hover {
+  background: rgba(13, 18, 23, 0.96);
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+
 /* ── pulsing region markers ─────────────────────────────────────────────── */
 .marker {
   position: absolute;
-  transform: translate(-50%, -50%);
+  /* counter-scale by the figure's zoom so dots keep a constant pixel size */
+  transform: translate(-50%, -50%) scale(calc(1 / var(--z, 1)));
   width: 16px;
   height: 16px;
   padding: 0;
@@ -393,6 +443,23 @@ body {
 .marker:focus-visible .tip {
   opacity: 1;
   visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* top markers: tooltip drops below so the viewport clip doesn't cut it off */
+.tip-below .tip {
+  top: calc(100% + 11px);
+  bottom: auto;
+  transform: translateX(-50%) translateY(-4px);
+}
+.tip-below .tip::after {
+  top: auto;
+  bottom: 100%;
+  border-top-color: transparent;
+  border-bottom-color: rgba(13, 18, 23, 0.97);
+}
+.tip-below.marker:hover .tip,
+.tip-below.marker:focus-visible .tip {
   transform: translateX(-50%) translateY(0);
 }
 

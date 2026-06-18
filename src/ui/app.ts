@@ -46,6 +46,7 @@ export function createApp(root: HTMLElement): void {
 
   const $ = <T extends HTMLElement>(sel: string) => root.querySelector(sel) as T;
   const figureWrap = $(".figure-wrap");
+  const figureStage = $(".figure-stage");
   const panel = $(".panel");
   const search = $<HTMLInputElement>(".search");
 
@@ -78,7 +79,14 @@ export function createApp(root: HTMLElement): void {
         <button class="skin-btn" data-action="skin"></button>
       </div>
       <main class="stage">
-        <div class="figure-wrap"></div>
+        <div class="figure-wrap">
+          <div class="figure-stage"></div>
+          <div class="zoom-controls">
+            <button class="zoom-btn" type="button" data-zoom="out" aria-label="Zoom out">&minus;</button>
+            <button class="zoom-btn" type="button" data-zoom="reset" aria-label="Reset zoom">⟲</button>
+            <button class="zoom-btn" type="button" data-zoom="in" aria-label="Zoom in">+</button>
+          </div>
+        </div>
         <aside class="panel" aria-live="polite"></aside>
       </main>
       <footer class="footer"><span class="disclaimer"></span></footer>`;
@@ -134,8 +142,104 @@ export function createApp(root: HTMLElement): void {
     return { title, sub };
   }
 
+  // ── zoom / pan ────────────────────────────────────────────────────────────
+  // The figure is scaled via a CSS transform; markers counter-scale (see CSS) so
+  // they keep a constant pixel size — zooming genuinely spreads dense regions out.
+  let zoom = 1;
+  let panX = 0;
+  let panY = 0;
+  let suppressClick = false;
+
+  function applyZoom() {
+    const fig = figureStage.querySelector<HTMLElement>(".figure");
+    if (!fig) return;
+    fig.style.setProperty("--z", String(zoom));
+    fig.style.transform = `translate(${panX}px, ${panY}px) scale(${zoom})`;
+    figureStage.classList.toggle("zoomed", zoom > 1);
+  }
+
+  function clampPan() {
+    const w = figureStage.clientWidth;
+    const h = figureStage.clientHeight;
+    panX = Math.min(0, Math.max(w * (1 - zoom), panX));
+    panY = Math.min(0, Math.max(h * (1 - zoom), panY));
+  }
+
+  /** Zoom toward a point (cx,cy) in stage coordinates, keeping it under the cursor. */
+  function zoomTo(next: number, cx: number, cy: number) {
+    next = Math.min(6, Math.max(1, next));
+    const r = next / zoom;
+    panX = cx - (cx - panX) * r;
+    panY = cy - (cy - panY) * r;
+    zoom = next;
+    if (zoom === 1) {
+      panX = 0;
+      panY = 0;
+    }
+    clampPan();
+    applyZoom();
+  }
+
+  function resetZoom() {
+    zoom = 1;
+    panX = 0;
+    panY = 0;
+    applyZoom();
+  }
+
+  figureStage.addEventListener(
+    "wheel",
+    (e) => {
+      e.preventDefault();
+      const rect = figureStage.getBoundingClientRect();
+      const factor = e.deltaY < 0 ? 1.18 : 1 / 1.18;
+      zoomTo(zoom * factor, e.clientX - rect.left, e.clientY - rect.top);
+    },
+    { passive: false },
+  );
+
+  figureStage.addEventListener("dblclick", (e) => {
+    e.preventDefault();
+    const rect = figureStage.getBoundingClientRect();
+    const cx = e.clientX - rect.left;
+    const cy = e.clientY - rect.top;
+    if (zoom >= 2.5) resetZoom();
+    else zoomTo(2.6, cx, cy);
+  });
+
+  // drag-to-pan when zoomed; a real drag suppresses the ensuing marker click
+  let dragging = false;
+  let startX = 0;
+  let startY = 0;
+  figureStage.addEventListener("pointerdown", (e) => {
+    dragging = true;
+    suppressClick = false;
+    startX = e.clientX;
+    startY = e.clientY;
+  });
+  figureStage.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+    if (Math.abs(dx) + Math.abs(dy) > 4) suppressClick = true;
+    if (zoom > 1) {
+      panX += dx;
+      panY += dy;
+      startX = e.clientX;
+      startY = e.clientY;
+      clampPan();
+      applyZoom();
+    }
+  });
+  const endDrag = () => {
+    dragging = false;
+  };
+  figureStage.addEventListener("pointerup", endDrag);
+  figureStage.addEventListener("pointerleave", endDrag);
+
   function renderFigureView() {
-    figureWrap.innerHTML = renderFigure(state.view, state.gender);
+    figureStage.innerHTML = renderFigure(state.view, state.gender);
+    resetZoom();
     // localized aria labels, tooltips + active/selected state
     figureWrap.querySelectorAll<HTMLElement>(".marker[data-region]").forEach((m) => {
       const id = m.getAttribute("data-region")!;
@@ -280,6 +384,17 @@ export function createApp(root: HTMLElement): void {
   root.addEventListener("click", (e) => {
     const el = e.target as HTMLElement;
 
+    const zoomBtn = el.closest<HTMLElement>("[data-zoom]");
+    if (zoomBtn) {
+      const w = figureStage.clientWidth;
+      const h = figureStage.clientHeight;
+      const act = zoomBtn.dataset.zoom;
+      if (act === "in") zoomTo(zoom * 1.5, w / 2, h / 2);
+      else if (act === "out") zoomTo(zoom / 1.5, w / 2, h / 2);
+      else resetZoom();
+      return;
+    }
+
     const lang = el.closest<HTMLElement>("[data-lang]");
     if (lang) {
       state.lang = lang.dataset.lang as LocaleCode;
@@ -321,6 +436,10 @@ export function createApp(root: HTMLElement): void {
 
     const hotspot = el.closest<HTMLElement>("[data-region]");
     if (hotspot) {
+      if (suppressClick) {
+        suppressClick = false;
+        return;
+      }
       selectRegion(
         hotspot.getAttribute("data-region")!,
         hotspot.getAttribute("data-part"),

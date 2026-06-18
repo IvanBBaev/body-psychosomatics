@@ -367,15 +367,17 @@ function markersFor(view: ViewName, gender: Gender): Marker[] {
  */
 export function renderFigure(view: ViewName, gender: Gender): string {
   const dots = markersFor(view, gender)
-    .map(
-      (m) => `
-      <button class="marker${m.part ? " marker-part" : ""}" type="button"
+    .map((m) => {
+      // markers near the top flip their tooltip below so it isn't clipped
+      const below = m.y < 16 ? " tip-below" : "";
+      return `
+      <button class="marker${m.part ? " marker-part" : ""}${below}" type="button"
               data-region="${m.region}"${m.part ? ` data-part="${m.part}"` : ""}
               style="left:${m.x}%;top:${m.y}%" aria-label="${m.part ?? m.region}">
         <span class="dot" aria-hidden="true"></span>
         <span class="tip" role="tooltip"></span>
-      </button>`,
-    )
+      </button>`;
+    })
     .join("");
 
   const isFace = view === "face" || view === "faceProfile";
