@@ -193,86 +193,162 @@ const SIDE: Marker[] = [
   part("feet", "toes", 61, 96),
 ];
 
-// ── FACE (front, zoomed) ─────────────────────────────────────────────────────
-const FACE: Marker[] = [
-  part("head", "skullCrown", 50, 6),
-  part("head", "hair", 50, 13),
-  ...partPair("head", "skullParietal", 34, 13),
-  part("head", "skullFrontal", 50, 22),
-  part("head", "forehead", 43, 25),
-  part("head", "head", 58, 20),
-  ...partPair("head", "eyebrows", 40, 33),
-  ...partPair("head", "eyelids", 40, 36),
-  ...partPair("head", "eyes", 38, 38.5),
-  ...partPair("head", "pupils", 40, 39),
-  ...partPair("head", "eyelashes", 43.5, 41),
-  part("head", "gaze", 50, 38),
-  part("head", "nose", 50, 47),
-  part("head", "nostrils", 50, 53),
-  ...partPair("head", "cheeks", 31, 51),
-  part("head", "mustache", 50, 57),
-  part("head", "mouth", 50, 61),
-  part("head", "teeth", 45, 61),
-  part("head", "tongue", 54, 63.5),
-  part("head", "chin", 50, 72),
-  ...partPair("head", "jaws", 30, 61),
-  part("head", "beard", 39, 68),
-  ...partPair("head", "sideburns", 26, 40),
-  ...partPair("head", "ears", 21, 46),
-  ...partPair("head", "earlobe", 22, 52),
-  part("head", "face", 63, 46),
-  part("head", "voice", 56, 88),
-  part("neck", "throat", 50, 90),
-  part("neck", "neck", 42, 88),
+// Faces differ in proportion between the two figures (the female face sits lower
+// and narrower in its frame), so the facial coordinates are tuned per gender.
+
+// ── MALE FACE (front) ────────────────────────────────────────────────────────
+const FACE_M: Marker[] = [
+  part("head", "skullCrown", 50, 4),
+  part("head", "hair", 50, 11),
+  ...partPair("head", "skullParietal", 32, 11),
+  part("head", "skullFrontal", 50, 20),
+  part("head", "forehead", 44, 25),
+  part("head", "head", 56, 25),
+  ...partPair("head", "eyebrows", 40, 32),
+  ...partPair("head", "eyelids", 40, 35),
+  ...partPair("head", "eyes", 37.5, 37),
+  ...partPair("head", "pupils", 40.5, 37.5),
+  ...partPair("head", "eyelashes", 42.5, 39),
+  part("head", "gaze", 50, 36),
+  part("head", "nose", 50, 44),
+  ...partPair("head", "nostrils", 47, 49.5),
+  ...partPair("head", "cheeks", 33, 47),
+  part("head", "mustache", 50, 55),
+  part("head", "mouth", 50, 59),
+  part("head", "teeth", 45, 59),
+  part("head", "tongue", 54, 61),
+  part("head", "chin", 50, 70),
+  ...partPair("head", "jaws", 31, 57),
+  part("head", "beard", 41, 66),
+  ...partPair("head", "sideburns", 28, 36),
+  ...partPair("head", "ears", 22, 43),
+  ...partPair("head", "earlobe", 23, 49),
+  part("head", "face", 62, 45),
+  part("head", "voice", 55, 85),
+  part("neck", "throat", 50, 88),
+  part("neck", "neck", 43, 86),
 ];
 
-// ── FACE PROFILE (faces right; back of head / nape on the left) ──────────────
-const FACE_PROFILE: Marker[] = [
-  part("head", "skullCrown", 46, 7),
-  part("head", "hair", 41, 13),
-  part("head", "skullParietal", 38, 14),
-  part("head", "skullOcciput", 25, 28),
+// ── FEMALE FACE (front) — features ~5–7% lower, slightly narrower ────────────
+const FACE_F: Marker[] = [
+  part("head", "skullCrown", 50, 6),
+  part("head", "hair", 50, 14),
+  ...partPair("head", "skullParietal", 33, 15),
+  part("head", "skullFrontal", 50, 26),
+  part("head", "forehead", 45, 31),
+  part("head", "head", 55, 31),
+  ...partPair("head", "eyebrows", 40, 38),
+  ...partPair("head", "eyelids", 40, 40.5),
+  ...partPair("head", "eyes", 38, 42),
+  ...partPair("head", "pupils", 41, 42.5),
+  ...partPair("head", "eyelashes", 43, 44),
+  part("head", "gaze", 50, 41),
+  part("head", "nose", 50, 50),
+  ...partPair("head", "nostrils", 47, 56),
+  ...partPair("head", "cheeks", 34, 53),
+  part("head", "mustache", 50, 61),
+  part("head", "mouth", 50, 66),
+  part("head", "teeth", 46, 66),
+  part("head", "tongue", 54, 68),
+  part("head", "chin", 50, 77),
+  ...partPair("head", "jaws", 33, 63),
+  part("head", "beard", 42, 73),
+  ...partPair("head", "sideburns", 30, 42),
+  ...partPair("head", "ears", 27, 46),
+  ...partPair("head", "earlobe", 28, 51),
+  part("head", "face", 60, 50),
+  part("head", "voice", 55, 89),
+  part("neck", "throat", 50, 92),
+  part("neck", "neck", 44, 90),
+];
+
+// ── MALE FACE PROFILE (faces right; nape/back of head on the left) ───────────
+const FACE_PROFILE_M: Marker[] = [
+  part("head", "skullCrown", 46, 6),
+  part("head", "hair", 40, 12),
+  part("head", "skullParietal", 38, 13),
+  part("head", "skullOcciput", 24, 27),
   part("head", "skullFrontal", 58, 22),
   part("head", "forehead", 61, 26),
-  part("head", "head", 45, 18),
-  part("head", "eyebrows", 57, 34),
-  part("head", "eyelids", 56, 37),
-  part("head", "eyes", 57, 39),
-  part("head", "pupils", 58.5, 39),
-  part("head", "eyelashes", 61, 40.5),
-  part("head", "gaze", 66, 39),
-  part("head", "nose", 73, 49),
-  part("head", "nostrils", 67, 54),
-  part("head", "cheeks", 48, 53),
-  part("head", "mustache", 65, 58),
-  part("head", "mouth", 64, 62),
-  part("head", "teeth", 60, 62),
-  part("head", "tongue", 57, 63.5),
-  part("head", "chin", 63, 71),
-  part("head", "jaws", 46, 64),
-  part("head", "beard", 54, 71),
-  part("head", "sideburns", 42, 38),
-  part("head", "ears", 33, 44),
-  part("head", "earlobe", 33, 51),
-  part("head", "face", 55, 47),
-  part("head", "voice", 48, 86),
-  part("neck", "cervicalVertebrae", 28, 72),
-  part("neck", "throat", 55, 84),
-  part("neck", "neck", 42, 84),
+  part("head", "head", 44, 18),
+  part("head", "eyebrows", 58, 33),
+  part("head", "eyelids", 57, 36),
+  part("head", "eyes", 57, 38),
+  part("head", "pupils", 59, 38),
+  part("head", "eyelashes", 61, 39),
+  part("head", "gaze", 66, 38),
+  part("head", "nose", 74, 48),
+  part("head", "nostrils", 68, 53),
+  part("head", "cheeks", 48, 52),
+  part("head", "mustache", 66, 56),
+  part("head", "mouth", 65, 61),
+  part("head", "teeth", 61, 61),
+  part("head", "tongue", 57, 62),
+  part("head", "chin", 64, 70),
+  part("head", "jaws", 47, 63),
+  part("head", "beard", 55, 70),
+  part("head", "sideburns", 43, 37),
+  part("head", "ears", 33, 43),
+  part("head", "earlobe", 33, 50),
+  part("head", "face", 55, 46),
+  part("head", "voice", 47, 85),
+  part("neck", "cervicalVertebrae", 27, 70),
+  part("neck", "throat", 54, 83),
+  part("neck", "neck", 41, 84),
+];
+
+// ── FEMALE FACE PROFILE — features a touch lower ─────────────────────────────
+const FACE_PROFILE_F: Marker[] = [
+  part("head", "skullCrown", 47, 8),
+  part("head", "hair", 38, 14),
+  part("head", "skullParietal", 40, 15),
+  part("head", "skullOcciput", 27, 29),
+  part("head", "skullFrontal", 60, 26),
+  part("head", "forehead", 62, 30),
+  part("head", "head", 45, 20),
+  part("head", "eyebrows", 60, 37),
+  part("head", "eyelids", 58, 39),
+  part("head", "eyes", 58, 40),
+  part("head", "pupils", 60, 40.5),
+  part("head", "eyelashes", 62, 41),
+  part("head", "gaze", 66, 40),
+  part("head", "nose", 74, 50),
+  part("head", "nostrils", 69, 54),
+  part("head", "cheeks", 50, 55),
+  part("head", "mustache", 66, 59),
+  part("head", "mouth", 65, 62),
+  part("head", "teeth", 62, 62),
+  part("head", "tongue", 58, 63),
+  part("head", "chin", 63, 70),
+  part("head", "jaws", 49, 63),
+  part("head", "beard", 56, 70),
+  part("head", "sideburns", 44, 39),
+  part("head", "ears", 32, 42),
+  part("head", "earlobe", 33, 49),
+  part("head", "face", 56, 48),
+  part("head", "voice", 48, 82),
+  part("neck", "cervicalVertebrae", 29, 70),
+  part("neck", "throat", 56, 80),
+  part("neck", "neck", 43, 81),
 ];
 
 const PART_BY_ID = new Map(PARTS.map((p) => [p.id, p]));
 
-const MARKERS: Record<ViewName, Marker[]> = {
+const BODY: Record<"front" | "back" | "side", Marker[]> = {
   front: FRONT,
   back: BACK,
   side: SIDE,
-  face: FACE,
-  faceProfile: FACE_PROFILE,
 };
 
+function rawMarkers(view: ViewName, gender: Gender): Marker[] {
+  if (view === "face") return gender === "female" ? FACE_F : FACE_M;
+  if (view === "faceProfile")
+    return gender === "female" ? FACE_PROFILE_F : FACE_PROFILE_M;
+  return BODY[view];
+}
+
 function markersFor(view: ViewName, gender: Gender): Marker[] {
-  return MARKERS[view].filter((m) => {
+  return rawMarkers(view, gender).filter((m) => {
     if (!m.part) return true;
     const def = PART_BY_ID.get(m.part);
     return !def || partMatchesGender(def, gender);
