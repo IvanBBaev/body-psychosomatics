@@ -3,7 +3,7 @@
 An interactive, symbolic map of the human body. Click a pulsing marker on the
 figure to read the psychosomatic / symbolic interpretation of that body part.
 
-🔗 **Live:** https://leasstatt.github.io/body-psychosomatics/
+🔗 **Live:** https://ivanbbaev.github.io/body-psychosomatics/
 
 ## Features
 
