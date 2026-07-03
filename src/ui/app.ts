@@ -89,7 +89,10 @@ export function createApp(root: HTMLElement): void {
         </div>
         <aside class="panel" aria-live="polite"></aside>
       </main>
-      <footer class="footer"><span class="disclaimer"></span></footer>`;
+      <footer class="footer">
+        <span class="disclaimer"></span>
+        <a class="support-link" href="https://ko-fi.com/ivanbbaev" target="_blank" rel="noopener noreferrer">&#9749; Support</a>
+      </footer>`;
   }
 
   function renderLangs() {
